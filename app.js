@@ -459,10 +459,20 @@ document.addEventListener("click",e=>{if(!e.target.closest(".top-actions"))docum
 document.getElementById("riskRange").addEventListener("change",e=>{
   updateRiskDistribution(e.target.value==="week");
 });
-document.getElementById("activityRange").addEventListener("change",e=>{
+const activityRange=document.getElementById("activityRange");
+activityRange.addEventListener("change",e=>{
   const weekly=e.target.value==="Last 7 days";
   const values=weekly?[42,48,38,55,46,68,61]:[64,52,73,45,79,61,88];
   document.querySelectorAll(".bar-group").forEach((group,i)=>{group.querySelector("i").style.height=`${values[i]}%`;group.querySelectorAll("i")[1].style.height=`${values[i]*.7}%`});
+});
+document.getElementById("comparisonWeekLink").addEventListener("click",()=>{
+  activityRange.value="Last 7 days";
+  activityRange.dispatchEvent(new Event("change",{bubbles:true}));
+  document.getElementById("activityPanel").scrollIntoView({
+    behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",
+    block:"start",
+  });
+  activityRange.focus({preventScroll:true});
 });
 const transactions=[
   ["10:42:18","Shiva Business Ltd.","UPI","₹3.20L","Flagged"],
