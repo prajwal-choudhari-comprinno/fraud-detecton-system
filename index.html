@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-50..200" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=dashboard-comparison-2" />
+  <link rel="stylesheet" href="styles.css?v=dashboard-impact-2" />
 </head>
 <body>
   <aside class="sidebar">
@@ -57,60 +57,6 @@
           <article class="metric-card"><div class="metric-label">Potential loss prevented <span class="trend up"><span class="material-symbols-rounded" aria-hidden="true">trending_up</span> 18.4%</span></div><strong>₹24.8L</strong><div class="sparkline green">▃▄▃▅▆▅▇▆▇█</div></article>
         </div>
 
-        <section class="panel effectiveness-panel" aria-labelledby="effectivenessTitle">
-          <header class="effectiveness-header">
-            <div class="effectiveness-title-group">
-              <span class="effectiveness-step" aria-hidden="true">2</span>
-              <h2 id="effectivenessTitle">Is the problem shrinking?</h2>
-              <p>Evaluation set · 10,240 synthetic transactions scored two ways</p>
-            </div>
-            <div class="effectiveness-legend" aria-label="Comparison methods">
-              <span><i class="legend-rules" aria-hidden="true"></i>Rules only</span>
-              <span><i class="legend-ai" aria-hidden="true"></i>Rules + AI</span>
-            </div>
-            <button type="button" class="effectiveness-period-link" id="comparisonWeekLink" aria-controls="activityPanel">7-day view <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></button>
-          </header>
-          <div class="effectiveness-grid">
-            <article class="effectiveness-card">
-              <p class="eyebrow">Problem 1 · too many alerts</p>
-              <h3>Alerts to review today</h3>
-              <div class="comparison-rows" aria-label="Alert comparison">
-                <div class="comparison-row"><span>Rules only</span><span class="comparison-track" aria-hidden="true"><i class="comparison-bar rules-bar" style="--bar-width:100%"></i></span><strong>412</strong></div>
-                <div class="comparison-row with-ai"><span>With AI</span><span class="comparison-track" aria-hidden="true"><i class="comparison-bar ai-bar" style="--bar-width:36%"></i></span><strong>148</strong></div>
-              </div>
-              <p class="comparison-takeaway">−64%</p>
-            </article>
-            <article class="effectiveness-card">
-              <p class="eyebrow">Problem 2 · false positives</p>
-              <h3>Alerts that were legitimate</h3>
-              <div class="comparison-rows" aria-label="False-positive comparison">
-                <div class="comparison-row"><span>Rules only</span><span class="comparison-track" aria-hidden="true"><i class="comparison-bar rules-bar" style="--bar-width:100%"></i></span><strong>86%</strong></div>
-                <div class="comparison-row with-ai"><span>With AI</span><span class="comparison-track" aria-hidden="true"><i class="comparison-bar ai-bar" style="--bar-width:44%"></i></span><strong>38%</strong></div>
-              </div>
-              <p class="comparison-takeaway">Less than half</p>
-            </article>
-            <article class="effectiveness-card">
-              <p class="eyebrow">Problem 3 · patterns missed</p>
-              <h3>Multi-account patterns caught</h3>
-              <div class="comparison-rows" aria-label="Multi-account pattern comparison">
-                <div class="comparison-row"><span>Rules only</span><span class="comparison-track" aria-hidden="true"><i class="comparison-bar rules-bar" style="--bar-width:2px"></i></span><strong>0</strong></div>
-                <div class="comparison-row with-ai"><span>With AI</span><span class="comparison-track" aria-hidden="true"><i class="comparison-bar ai-bar" style="--bar-width:100%"></i></span><strong>6 groups</strong></div>
-              </div>
-              <p class="comparison-takeaway">+6 groups detected</p>
-            </article>
-            <article class="effectiveness-card">
-              <p class="eyebrow">Problem 4 · slow investigations</p>
-              <h3>Median time to decision</h3>
-              <div class="comparison-rows" aria-label="Decision-time comparison">
-                <div class="comparison-row"><span>Rules only</span><span class="comparison-pending">To be measured</span><strong>[baseline]</strong></div>
-                <div class="comparison-row with-ai"><span>With AI</span><span class="comparison-track" aria-hidden="true"><i class="comparison-bar ai-bar" style="--bar-width:35%"></i></span><strong>11 min</strong></div>
-              </div>
-              <p class="comparison-takeaway">Baseline from discovery</p>
-            </article>
-          </div>
-          <p class="effectiveness-disclosure">Illustrative synthetic evaluation · validate these figures against production data.</p>
-        </section>
-
         <div class="dashboard-grid">
           <article class="panel alert-panel">
             <div class="panel-heading"><div><p class="eyebrow">PRIORITY QUEUE</p><h2>Critical alerts</h2></div><button class="text-button" data-view-link="queue">View all <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></button></div>
@@ -129,6 +75,79 @@
             </div>
           </article>
         </div>
+
+        <section class="panel model-impact-panel" aria-labelledby="modelImpactTitle">
+          <header class="model-impact-header">
+            <div class="model-impact-heading">
+              <span class="model-impact-mark material-symbols-rounded" aria-hidden="true">insights</span>
+              <div>
+                <p class="eyebrow">MODEL EFFECTIVENESS</p>
+                <h2 id="modelImpactTitle">How AI changes the review workload</h2>
+                <p class="model-impact-subtitle">Rules-only baseline vs. rules + AI · 10,240 synthetic transactions</p>
+              </div>
+            </div>
+            <button type="button" class="text-button model-impact-link" id="comparisonWeekLink" aria-controls="activityPanel">View 7-day activity <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></button>
+          </header>
+          <div class="model-impact-grid">
+            <article class="model-impact-card">
+              <div class="model-impact-card-heading">
+                <span class="model-impact-icon alerts material-symbols-rounded" aria-hidden="true">notifications_active</span>
+                <p class="eyebrow">ALERT VOLUME</p>
+                <span class="model-impact-signal positive">−64%</span>
+              </div>
+              <h3>Alerts needing review</h3>
+              <div class="model-impact-values" aria-label="412 alerts with rules only, compared with 148 with AI">
+                <div class="model-impact-value"><span>Rules only</span><strong>412</strong></div>
+                <span class="model-impact-arrow material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                <div class="model-impact-value with-ai"><span>With AI</span><strong>148</strong></div>
+              </div>
+              <p class="model-impact-note">Fewer alerts sent for review</p>
+            </article>
+            <article class="model-impact-card">
+              <div class="model-impact-card-heading">
+                <span class="model-impact-icon false-positives material-symbols-rounded" aria-hidden="true">verified</span>
+                <p class="eyebrow">FALSE POSITIVES</p>
+                <span class="model-impact-signal positive">−48 pts</span>
+              </div>
+              <h3>Legitimate activity flagged</h3>
+              <div class="model-impact-values" aria-label="86 percent with rules only, compared with 38 percent with AI">
+                <div class="model-impact-value"><span>Rules only</span><strong>86%</strong></div>
+                <span class="model-impact-arrow material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                <div class="model-impact-value with-ai"><span>With AI</span><strong>38%</strong></div>
+              </div>
+              <p class="model-impact-note">Less than half as many</p>
+            </article>
+            <article class="model-impact-card">
+              <div class="model-impact-card-heading">
+                <span class="model-impact-icon patterns material-symbols-rounded" aria-hidden="true">hub</span>
+                <p class="eyebrow">PATTERN DETECTION</p>
+                <span class="model-impact-signal positive">+6 groups</span>
+              </div>
+              <h3>Multi-account patterns</h3>
+              <div class="model-impact-values" aria-label="Zero groups with rules only, compared with six groups with AI">
+                <div class="model-impact-value"><span>Rules only</span><strong>0</strong><small>groups</small></div>
+                <span class="model-impact-arrow material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                <div class="model-impact-value with-ai"><span>With AI</span><strong>6</strong><small>groups</small></div>
+              </div>
+              <p class="model-impact-note">Connected patterns surfaced</p>
+            </article>
+            <article class="model-impact-card">
+              <div class="model-impact-card-heading">
+                <span class="model-impact-icon decision-time material-symbols-rounded" aria-hidden="true">schedule</span>
+                <p class="eyebrow">DECISION TIME</p>
+                <span class="model-impact-signal pending">Baseline pending</span>
+              </div>
+              <h3>Median time to decision</h3>
+              <div class="model-impact-values" aria-label="Rules-only baseline not measured, compared with eleven minutes with AI">
+                <div class="model-impact-value"><span>Rules only</span><strong>—</strong><small>Not measured</small></div>
+                <span class="model-impact-arrow material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                <div class="model-impact-value with-ai"><span>With AI</span><strong>11 min</strong></div>
+              </div>
+              <p class="model-impact-note">Baseline still to be established</p>
+            </article>
+          </div>
+          <p class="model-impact-disclosure">Illustrative synthetic results · production impact has not yet been validated.</p>
+        </section>
 
         <article class="panel trend-panel" id="activityPanel">
           <div class="panel-heading"><div><p class="eyebrow">ACTIVITY</p><h2>Fraud alerts &amp; prevented loss</h2></div><div class="chart-legend"><span><i></i>Alerts</span><span><i></i>Loss prevented</span><select id="activityRange" aria-label="Activity period"><option>Last 7 days</option><option>Last 30 days</option></select></div></div>
