@@ -469,8 +469,45 @@ const transactions=[
   ["10:38:06","Shiva Business Ltd.","IMPS","₹2.80L","Flagged"],
   ["10:31:52","Shiva Business Ltd.","NEFT","₹2.60L","Flagged"],
   ["09:54:11","Metro Power & Utilities","Netbanking","₹18.4K","Cleared"],
+  ["09:42:37","Green Valley Supplies","UPI","₹42.6K","Cleared"],
+  ["09:18:04","Shiva Business Ltd.","IMPS","₹1.95L","Flagged"],
+  ["08:56:29","Citywide Logistics","NEFT","₹76.2K","Cleared"],
+  ["08:34:12","Shiva Business Ltd.","UPI","₹1.40L","Flagged"],
+  ["08:09:45","Brightstar Retail","Card","₹12.8K","Cleared"],
+  ["07:52:18","Metro Power & Utilities","Netbanking","₹24.1K","Cleared"],
+  ["07:31:56","Shiva Business Ltd.","IMPS","₹92.0K","Flagged"],
+  ["07:12:33","Northline Services","UPI","₹8.4K","Cleared"],
+  ["06:48:09","Shiva Business Ltd.","NEFT","₹64.5K","Flagged"],
+  ["06:27:41","Green Valley Supplies","UPI","₹31.2K","Cleared"],
+  ["06:04:17","Citywide Logistics","IMPS","₹56.8K","Cleared"],
+  ["05:42:52","Shiva Business Ltd.","UPI","₹38.0K","Flagged"],
+  ["05:19:36","Brightstar Retail","Card","₹6.2K","Cleared"],
+  ["04:57:11","Northline Services","NEFT","₹18.7K","Cleared"],
 ];
-document.getElementById("caseTransactions").innerHTML=transactions.map(t=>`<tr><td>${t[0]}</td><td><strong>${t[1]}</strong></td><td>${t[2]}</td><td><strong>${t[3]}</strong></td><td><span class="severity-badge ${t[4]==="Flagged"?"critical":"medium"}">${t[4]}</span></td></tr>`).join("");
+let showAllTransactions=false;
+const transactionTableBody=document.getElementById("caseTransactions");
+const viewAllTransactionsButton=document.getElementById("viewAllTransactions");
+function renderCaseTransactions(){
+  const visibleTransactions=showAllTransactions?transactions:transactions.slice(0,4);
+  transactionTableBody.replaceChildren(...visibleTransactions.map(([time,merchant,channel,amount,status])=>{
+    const row=document.createElement("tr");
+    const timeCell=document.createElement("td");timeCell.textContent=time;
+    const merchantCell=document.createElement("td");const merchantName=document.createElement("strong");merchantName.textContent=merchant;merchantCell.append(merchantName);
+    const channelCell=document.createElement("td");channelCell.textContent=channel;
+    const amountCell=document.createElement("td");const amountValue=document.createElement("strong");amountValue.textContent=amount;amountCell.append(amountValue);
+    const statusCell=document.createElement("td");const statusBadge=document.createElement("span");statusBadge.className=`severity-badge ${status==="Flagged"?"critical":"medium"}`;statusBadge.textContent=status;statusCell.append(statusBadge);
+    row.append(timeCell,merchantCell,channelCell,amountCell,statusCell);
+    return row;
+  }));
+  viewAllTransactionsButton.setAttribute("aria-expanded",String(showAllTransactions));
+  viewAllTransactionsButton.querySelector(".transaction-view-label").textContent=showAllTransactions?"Show fewer":`View all ${transactions.length}`;
+  viewAllTransactionsButton.querySelector(".material-symbols-rounded").textContent=showAllTransactions?"arrow_upward":"arrow_forward";
+}
+viewAllTransactionsButton.addEventListener("click",()=>{
+  showAllTransactions=!showAllTransactions;
+  renderCaseTransactions();
+});
+renderCaseTransactions();
 const chart=document.getElementById("barChart");
 const bars=[42,48,38,55,46,68,61];
 chart.innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d,i)=>`<div class="bar-group" style="position:relative"><i style="height:${bars[i]}%"></i><i style="height:${bars[i]*.7}%"></i><span>${d}</span></div>`).join("");
