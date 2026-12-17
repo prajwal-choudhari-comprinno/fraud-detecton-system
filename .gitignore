@@ -1,0 +1,6 @@
+.DS_Store
+*.docx
+*.xlsx
+/Customer_Discovery_Questionnaire.md
+/diagrams/
+/scope/

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureBank Fraud Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div><strong>SecureBank</strong><span>Fraud Operations</span></div>
+    </div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard"><span class="material-symbols-rounded" aria-hidden="true">space_dashboard</span>Dashboard</button>
+      <button class="nav-item" data-view="queue"><span class="material-symbols-rounded" aria-hidden="true">format_list_bulleted</span>Alert queue <b id="navQueueCount">24</b></button>
+      <button class="nav-item" data-view="cases"><span class="material-symbols-rounded" aria-hidden="true">folder_open</span>Cases</button>
+      <button class="nav-item" data-view="approvals"><span class="material-symbols-rounded" aria-hidden="true">verified_user</span>Approvals <b id="navApprovalCount">3</b></button>
+      <button class="nav-item" data-view="rules"><span class="material-symbols-rounded" aria-hidden="true">tune</span>Rules & models</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="analyst-avatar">AK</div>
+      <div><strong>Anita Kapoor</strong><span>Senior investigator</span></div>
+      <button aria-label="More options"><span class="material-symbols-rounded" aria-hidden="true">more_horiz</span></button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="environment"><span></span>Fraud monitoring <i>·</i> <b>Synthetic data</b></div>
+      <div class="top-actions">
+        <button class="search-trigger" id="searchTrigger"><span class="material-symbols-rounded" aria-hidden="true">search</span> Search <kbd>⌘ K</kbd></button>
+        <button class="icon-button notification" id="notificationTrigger" aria-label="Notifications"><span class="material-symbols-rounded" aria-hidden="true">notifications</span><i></i></button>
+        <div class="notification-popover" id="notificationPopover">
+          <strong>Notifications</strong><span>3 items need your attention</span>
+          <button data-go="approvals"><i class="notice-dot red"></i><span><b>3 actions await approval</b><small>Review the pending requests</small></span><span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></button>
+          <button data-go="queue"><i class="notice-dot blue"></i><span><b>New critical alert</b><small>Potential account takeover · 2 min ago</small></span><span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <section id="dashboardView" class="view active">
+        <div class="page-heading">
+          <div><p class="eyebrow">THURSDAY, 17 DECEMBER 2026 <span class="live-pill"><i></i> Updated just now</span></p><h1>Fraud Monitoring</h1><p class="page-subtitle">A clear view of today's risk, alerts and investigation workload.</p></div>
+          <div class="heading-actions"><button class="secondary" id="exportDashboard"><span class="material-symbols-rounded" aria-hidden="true">download</span> Export report</button><button class="primary" id="newCaseBtn"><span class="material-symbols-rounded" aria-hidden="true">add</span> Create case</button></div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-label">Transactions today <span class="trend up"><span class="material-symbols-rounded" aria-hidden="true">trending_up</span> 8.2%</span></div><strong id="transactionMetric">18,432</strong><div class="sparkline blue">▂▃▄▃▅▄▆▅▇▆▇</div></article>
+          <article class="metric-card"><div class="metric-label">Active alerts <span class="trend up"><span class="material-symbols-rounded" aria-hidden="true">trending_up</span> 12</span></div><strong id="activeAlertMetric">24</strong><div class="alert-breakdown"><span>8 critical</span><span>10 high</span></div></article>
+          <article class="metric-card"><div class="metric-label">Cases in progress <span class="trend neutral">— 4</span></div><strong>37</strong><div class="case-progress"><i></i></div></article>
+          <article class="metric-card"><div class="metric-label">Potential loss prevented <span class="trend up"><span class="material-symbols-rounded" aria-hidden="true">trending_up</span> 18.4%</span></div><strong>₹24.8L</strong><div class="sparkline green">▃▄▃▅▆▅▇▆▇█</div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel alert-panel">
+            <div class="panel-heading"><div><p class="eyebrow">PRIORITY QUEUE</p><h2>Critical alerts</h2></div><button class="text-button" data-view-link="queue">View all <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></button></div>
+            <div id="criticalAlerts" class="alert-list"></div>
+          </article>
+          <article class="panel risk-panel">
+            <div class="panel-heading"><div><p class="eyebrow">RISK DISTRIBUTION</p><h2>Alerts by severity</h2></div><select id="riskRange"><option value="today">Today</option><option value="week">Last 7 days</option></select></div>
+            <div class="severity-chart">
+              <div class="donut"><div><strong>24</strong><span>Total alerts</span></div></div>
+              <div class="legend">
+                <div><i class="critical-dot"></i><span>Critical</span><strong>8</strong></div>
+                <div><i class="high-dot"></i><span>High</span><strong>10</strong></div>
+                <div><i class="medium-dot"></i><span>Medium</span><strong>4</strong></div>
+                <div><i class="low-dot"></i><span>Low</span><strong>2</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel trend-panel">
+          <div class="panel-heading"><div><p class="eyebrow">ACTIVITY</p><h2>Fraud alerts &amp; prevented loss</h2></div><div class="chart-legend"><span><i></i>Alerts</span><span><i></i>Loss prevented</span><select id="activityRange" aria-label="Activity period"><option>Last 7 days</option><option>Last 30 days</option></select></div></div>
+          <div class="bar-chart" id="barChart"></div>
+        </article>
+        <article class="panel feed-panel">
+          <div class="panel-heading"><div><p class="eyebrow">SYNTHETIC DATA · TEST ENVIRONMENT</p><h2>Transaction monitoring feed</h2></div><button class="secondary feed-toggle" id="feedToggle"><i></i><span>Pause feed</span></button></div>
+          <div class="feed-meta"><span><i class="feed-live-dot"></i><b id="feedState">Simulation running</b></span><span id="feedUpdated">Last event just now</span></div>
+          <div class="feed-table-wrap"><table class="feed-table"><thead><tr><th>TIME</th><th>TRANSACTION</th><th>CHANNEL</th><th>AMOUNT</th><th>MONITORING RESULT</th></tr></thead><tbody id="feedRows"></tbody></table></div>
+        </article>
+      </section>
+
+      <section id="queueView" class="view">
+        <div class="page-heading"><div><p class="eyebrow">INVESTIGATION WORKSPACE</p><h1>Alert queue</h1><p class="page-subtitle">Prioritised alerts from synthetic monitoring data.</p></div><button class="secondary" id="exportQueue"><span class="material-symbols-rounded" aria-hidden="true">download</span> Export queue</button></div>
+        <article class="panel">
+          <div class="queue-toolbar">
+            <div class="tabs"><button class="active" data-filter="All">All <b>24</b></button><button data-filter="Critical">Critical <b>8</b></button><button data-filter="High">High <b>10</b></button></div>
+            <div class="filters"><input id="queueSearch" placeholder="Search customer or beneficiary" /><select id="sortQueue"><option value="risk">Sort: Risk score</option><option value="time">Sort: Latest</option></select></div>
+          </div>
+          <table><thead><tr><th>ALERT</th><th>CUSTOMER</th><th>SCENARIO</th><th>RISK</th><th>AMOUNT</th><th>STATUS</th><th></th></tr></thead><tbody id="queueTable"></tbody></table>
+        </article>
+      </section>
+
+      <section id="caseView" class="view">
+        <button class="back-button" data-view-link="queue"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Back to alerts</button>
+        <div class="case-heading">
+          <div><p class="eyebrow">CASE FD-2026-1842</p><h1 id="caseTitle">Potential account takeover</h1></div>
+          <div class="heading-actions"><button class="secondary" id="exportCaseReport"><span class="material-symbols-rounded" aria-hidden="true">description</span> Case report</button><button class="secondary" id="closeFalsePositive">Mark false positive</button><button class="primary" id="requestApproval">Request approval</button></div>
+        </div>
+        <ol class="workflow-stepper" id="workflowStepper" aria-label="Case investigation progress"></ol>
+        <div class="case-layout">
+          <div class="case-main">
+            <article class="panel evidence-summary">
+              <div class="panel-heading"><div><p class="eyebrow">AI INVESTIGATION SUMMARY</p><h2>Key findings</h2></div><span class="confidence">94% confidence</span></div>
+              <p id="caseSummary">Three high-value transfers occurred from two unfamiliar devices outside the customer's usual location pattern within 12 minutes.</p>
+              <div class="finding-grid">
+                <div><span>UNUSUAL LOCATION</span><strong>Mumbai, India</strong><small>Normally Bangalore</small></div>
+                <div><span>NEW DEVICE</span><strong>2 devices</strong><small>Not seen in 90 days</small></div>
+                <div><span>VELOCITY</span><strong>₹8.6L</strong><small>in 12 minutes</small></div>
+              </div>
+            </article>
+            <article class="panel relationship-panel">
+              <div class="panel-heading"><div><p class="eyebrow">SYNTHETIC ENTITY LINKS</p><h2>Relationship map</h2></div><span class="graph-hint">Select a node to inspect it</span></div>
+              <div class="graph-viewport">
+                <svg class="relationship-graph" viewBox="0 0 640 270" role="group" aria-label="Interactive relationship graph for this case">
+                  <line class="graph-edge" x1="120" y1="82" x2="286" y2="125" /><text class="edge-label" x="185" y="88">owns</text>
+                  <line class="graph-edge" x1="124" y1="210" x2="285" y2="145" /><text class="edge-label" x="189" y="193">used in</text>
+                  <line class="graph-edge" x1="320" y1="64" x2="320" y2="91" /><text class="edge-label" x="330" y="80">linked</text>
+                  <line class="graph-edge" x1="354" y1="121" x2="490" y2="85" /><text class="edge-label" x="412" y="91">transferred to</text>
+                  <line class="graph-edge" x1="350" y1="153" x2="489" y2="198" /><text class="edge-label" x="402" y="183">initiated</text>
+                  <line class="graph-edge shared-edge" x1="320" y1="64" x2="490" y2="85" />
+                  <g class="graph-node account-node" data-entity="account" role="button" tabindex="0" aria-pressed="false" aria-label="Account ending 4821">
+                    <circle cx="92" cy="75" r="28" /><text class="node-icon" x="92" y="80">credit_card</text><text class="node-label" x="92" y="119">Account · 4821</text>
+                  </g>
+                  <g class="graph-node device-node" data-entity="device" role="button" tabindex="0" aria-pressed="false" aria-label="Unfamiliar device">
+                    <circle cx="92" cy="220" r="28" /><text class="node-icon" x="92" y="225">devices</text><text class="node-label" x="92" y="263">New device</text>
+                  </g>
+                  <g class="graph-node linked-account-node" data-entity="linkedAccount" role="button" tabindex="0" aria-pressed="false" aria-label="Linked account">
+                    <circle cx="320" cy="37" r="26" /><text class="node-icon" x="320" y="42">account_balance</text><text class="node-label" x="320" y="13">Linked account</text>
+                  </g>
+                  <g class="graph-node customer-node selected" data-entity="customer" role="button" tabindex="0" aria-pressed="true" aria-label="Customer">
+                    <circle cx="320" cy="135" r="38" /><text class="node-icon" x="320" y="141">person</text><text class="node-label" x="320" y="190">Customer</text>
+                  </g>
+                  <g class="graph-node beneficiary-node" data-entity="beneficiary" role="button" tabindex="0" aria-pressed="false" aria-label="Shared beneficiary">
+                    <circle cx="530" cy="78" r="30" /><text class="node-icon" x="530" y="84">business</text><text class="node-label" x="530" y="121">Beneficiary</text>
+                  </g>
+                  <g class="graph-node transaction-node" data-entity="transaction" role="button" tabindex="0" aria-pressed="false" aria-label="Flagged transactions">
+                    <circle cx="530" cy="207" r="28" /><text class="node-icon" x="530" y="213">payments</text><text class="node-label" x="530" y="250">3 transfers</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="entity-inspector"><span class="material-symbols-rounded" id="entityIcon" aria-hidden="true">person</span><div><strong id="entityName">Customer · Rahul Sharma</strong><small id="entityDescription">Account holder · 3 related entities in this case</small></div><span class="synthetic-tag">SYNTHETIC</span></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><p class="eyebrow">RELATED ACTIVITY</p><h2>Transaction history</h2></div><button class="text-button">View all 18 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></button></div>
+              <table><thead><tr><th>TIME</th><th>MERCHANT / BENEFICIARY</th><th>CHANNEL</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="caseTransactions"></tbody></table>
+            </article>
+            <article class="panel investigation-panel">
+              <div class="panel-heading"><div><p class="eyebrow">ANALYST WORKSPACE</p><h2>Investigation checklist</h2></div><span class="checklist-progress" id="checklistProgress">0 of 3 complete</span></div>
+              <div class="checklist">
+                <label><input type="checkbox" data-check="history" /><span><b>Review customer history</b><small>Compare activity with the customer's usual transaction pattern.</small></span></label>
+                <label><input type="checkbox" data-check="beneficiary" /><span><b>Verify beneficiary and linked accounts</b><small>Check for shared beneficiaries or connected entities.</small></span></label>
+                <label><input type="checkbox" data-check="context" /><span><b>Record decision context</b><small>Document relevant customer or business context.</small></span></label>
+              </div>
+              <div class="note-composer"><label for="caseNote">Investigator note</label><textarea id="caseNote" rows="2" placeholder="Add a concise note to the audit trail…"></textarea><div><span>Notes are not sent to a bank system.</span><button class="primary" id="addCaseNote">Add note</button></div></div>
+              <div id="caseNotes" class="case-notes"></div>
+              <div class="audit-trail"><h3>Case activity</h3><div id="caseTimeline"></div></div>
+            </article>
+          </div>
+          <aside class="case-aside">
+            <article class="panel risk-score-panel"><p class="eyebrow">OVERALL RISK</p><div class="risk-ring"><strong id="riskScore">92</strong><span>/100</span></div><span class="severity-badge critical">Critical</span><div class="risk-factors"><h3>Risk factors</h3><div><span>New device</span><b>+28</b></div><div><span>Unusual location</span><b>+24</b></div><div><span>High velocity</span><b>+22</b></div><div><span>Amount deviation</span><b>+18</b></div></div></article>
+            <article class="panel entity-panel"><p class="eyebrow">LINKED ENTITIES</p><h3>Common beneficiary</h3><div class="entity"><span>SB</span><div><strong>Shiva Business Ltd.</strong><small>6 linked accounts</small></div></div></article>
+          </aside>
+        </div>
+      </section>
+
+      <section id="approvalsView" class="view">
+        <div class="page-heading"><div><p class="eyebrow">HUMAN-IN-THE-LOOP</p><h1>Action approvals</h1></div></div>
+        <article class="panel"><div id="approvalList" class="approval-list"></div></article>
+      </section>
+
+      <section id="casesView" class="view">
+        <div class="page-heading"><div><p class="eyebrow">CASE MANAGEMENT</p><h1>Active cases</h1></div><button class="primary" id="newCaseBtn2">+ New case</button></div>
+        <article class="panel"><table><thead><tr><th>CASE</th><th>CUSTOMER</th><th>TYPE</th><th>OWNER</th><th>STATUS</th><th>UPDATED</th></tr></thead><tbody id="casesTable"></tbody></table></article>
+      </section>
+
+      <section id="rulesView" class="view">
+        <div class="page-heading rules-heading"><div><p class="eyebrow">CONFIGURATION</p><h1>Rules &amp; models</h1><p class="page-subtitle">Review configured detection rules and thresholds.</p></div><button class="primary" id="newRuleBtn"><span class="material-symbols-rounded" aria-hidden="true">add</span> New rule</button></div>
+        <div class="rule-grid">
+          <article class="panel rule-card"><h2>Rapid transactions</h2><p>Detect multiple transfers inside a short time window.</p><div class="rule-setting"><span>Time window</span><strong>15 minutes</strong></div><div class="rule-control"><div><strong class="rule-state">Enabled</strong><small>Enabled for this browser session</small></div><label class="toggle"><input type="checkbox" checked aria-label="Enable rapid transactions rule" /><i></i></label></div></article>
+          <article class="panel rule-card"><h2>Amount deviation</h2><p>Compare transaction amounts against the customer's behaviour baseline.</p><div class="rule-setting"><span>Baseline multiplier</span><strong>3.5×</strong></div><div class="rule-control"><div><strong class="rule-state">Enabled</strong><small>Enabled for this browser session</small></div><label class="toggle"><input type="checkbox" checked aria-label="Enable amount deviation rule" /><i></i></label></div></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true">
+    <section class="dialog search-dialog" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <div class="search-box"><span class="material-symbols-rounded" aria-hidden="true">search</span><input id="globalSearch" aria-label="Search alerts and cases" placeholder="Search alerts, cases, customers…" /><kbd>ESC</kbd></div>
+      <p id="searchTitle" class="dialog-caption">QUICK NAVIGATION <span>Type a customer, case ID or scenario</span></p>
+      <div id="searchResults" class="search-results"></div>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="caseModal" aria-hidden="true">
+    <form class="dialog case-dialog" id="caseForm" role="dialog" aria-modal="true" aria-labelledby="createCaseTitle">
+      <button type="button" class="dialog-close material-symbols-rounded" data-close="caseModal" aria-label="Close">close</button>
+      <p class="eyebrow">CASE MANAGEMENT</p><h2 id="createCaseTitle">Create an investigation case</h2>
+      <p class="dialog-description">Add a synthetic case to the analyst work queue.</p>
+      <label>Customer name<input name="customer" required placeholder="e.g. Ananya Desai" /></label>
+      <div class="form-row"><label>Scenario<select name="scenario"><option>Unusual geography</option><option>Common beneficiary</option><option>Rapid transactions</option><option>Unusual amount pattern</option><option>Potential account takeover</option><option>False positive review</option></select></label><label>Risk level<select name="risk"><option>High</option><option>Critical</option><option>Medium</option></select></label></div>
+      <label>Transaction amount<input name="amount" required placeholder="e.g. ₹2.45L" /></label>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="caseModal">Cancel</button><button class="primary" type="submit">Create case</button></div>
+    </form>
+  </div>
+  <div class="modal-backdrop" id="ruleModal" aria-hidden="true">
+    <form class="dialog rule-dialog" id="ruleForm" role="dialog" aria-modal="true" aria-labelledby="createRuleTitle">
+      <button type="button" class="dialog-close material-symbols-rounded" data-close="ruleModal" aria-label="Close">close</button>
+      <p class="eyebrow">RULE CONFIGURATION</p><h2 id="createRuleTitle">Create a rule</h2>
+      <p class="dialog-description">Add a rule and configure its review threshold.</p>
+      <label>Rule name<input name="name" required maxlength="48" placeholder="e.g. New beneficiary watch" /></label>
+      <label>Description<textarea name="description" rows="2" required maxlength="120" placeholder="What pattern should analysts review?"></textarea></label>
+      <div class="form-row"><label>Setting label<input name="settingLabel" required maxlength="28" placeholder="e.g. Transfer window" /></label><label>Setting value<input name="settingValue" required maxlength="24" placeholder="e.g. 10 minutes" /></label></div>
+      <label>Risk contribution<input name="contribution" type="number" min="1" max="100" value="15" required /></label>
+      <p class="rule-scope-note"><span class="material-symbols-rounded" aria-hidden="true">info</span> Changes are saved in this browser session and are not applied to production scoring.</p>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="ruleModal">Cancel</button><button class="primary" type="submit"><span class="material-symbols-rounded" aria-hidden="true">add</span> Create rule</button></div>
+    </form>
+  </div>
+  <div class="modal-backdrop" id="approvalModal" aria-hidden="true">
+    <section class="dialog approval-dialog" role="dialog" aria-modal="true" aria-labelledby="approvalTitle">
+      <button type="button" class="dialog-close material-symbols-rounded" data-close="approvalModal" aria-label="Close">close</button>
+      <div class="approval-mark material-symbols-rounded" aria-hidden="true">task_alt</div><p class="eyebrow">HUMAN APPROVAL REQUIRED</p><h2 id="approvalTitle">Review recommended action</h2>
+      <p class="dialog-description">Your decision is recorded here. No account or transaction action is executed.</p>
+      <div id="approvalDetails" class="approval-details"></div>
+      <div class="dialog-actions"><button class="secondary" id="cancelApproval">Cancel</button><button class="primary" id="confirmApproval">Submit for approval</button></div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
