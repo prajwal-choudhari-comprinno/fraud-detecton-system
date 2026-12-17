@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-50..200" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=case-view-layout-4" />
+  <link rel="stylesheet" href="styles.css?v=case-view-layout-5" />
 </head>
 <body>
   <aside class="sidebar">
@@ -105,11 +105,7 @@
           <div class="heading-actions"><button class="secondary" id="exportCaseReport"><span class="material-symbols-rounded" aria-hidden="true">description</span> Case report</button><button class="secondary" id="closeFalsePositive">Mark false positive</button><button class="primary" id="requestApproval">Request approval</button></div>
         </div>
         <ol class="workflow-stepper" id="workflowStepper" aria-label="Case investigation progress"></ol>
-        <article class="panel transaction-history">
-          <div class="panel-heading"><div><p class="eyebrow">RELATED ACTIVITY</p><h2>Transaction history</h2></div><button class="text-button" id="viewAllTransactions" aria-expanded="false" aria-controls="caseTransactions"><span class="transaction-view-label">View all 18</span><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></button></div>
-          <div class="transaction-table-scroll"><table class="transaction-table" aria-label="Transaction history"><thead><tr><th>TIME</th><th>MERCHANT / BENEFICIARY</th><th>CHANNEL</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="caseTransactions"></tbody></table></div>
-        </article>
-        <div class="case-layout">
+        <div class="case-layout case-overview-layout">
           <div class="case-main">
             <article class="panel evidence-summary">
               <div class="panel-heading"><div><p class="eyebrow">AI INVESTIGATION SUMMARY</p><h2>Key findings</h2></div><span class="confidence">94% confidence</span></div>
@@ -120,54 +116,60 @@
                 <div><span>VELOCITY</span><strong>₹8.6L</strong><small>in 12 minutes</small></div>
               </div>
             </article>
-            <article class="panel relationship-panel">
-              <div class="panel-heading"><div><p class="eyebrow">SYNTHETIC ENTITY LINKS</p><h2>Relationship map</h2></div><span class="graph-hint">Select a node to inspect it</span></div>
-              <div class="graph-viewport">
-                <svg class="relationship-graph" viewBox="0 0 640 270" role="group" aria-label="Interactive relationship graph for this case">
-                  <line class="graph-edge" x1="120" y1="82" x2="286" y2="125" /><text class="edge-label" x="185" y="88">owns</text>
-                  <line class="graph-edge" x1="124" y1="210" x2="285" y2="145" /><text class="edge-label" x="189" y="193">used in</text>
-                  <line class="graph-edge" x1="320" y1="64" x2="320" y2="91" /><text class="edge-label" x="330" y="80">linked</text>
-                  <line class="graph-edge" x1="354" y1="121" x2="490" y2="85" /><text class="edge-label" x="412" y="91">transferred to</text>
-                  <line class="graph-edge" x1="350" y1="153" x2="489" y2="198" /><text class="edge-label" x="402" y="183">initiated</text>
-                  <line class="graph-edge shared-edge" x1="320" y1="64" x2="490" y2="85" />
-                  <g class="graph-node account-node" data-entity="account" role="button" tabindex="0" aria-pressed="false" aria-label="Account ending 4821">
-                    <circle cx="92" cy="75" r="28" /><text class="node-icon" x="92" y="80">credit_card</text><text class="node-label" x="92" y="119">Account · 4821</text>
-                  </g>
-                  <g class="graph-node device-node" data-entity="device" role="button" tabindex="0" aria-pressed="false" aria-label="Unfamiliar device">
-                    <circle cx="92" cy="220" r="28" /><text class="node-icon" x="92" y="225">devices</text><text class="node-label" x="92" y="263">New device</text>
-                  </g>
-                  <g class="graph-node linked-account-node" data-entity="linkedAccount" role="button" tabindex="0" aria-pressed="false" aria-label="Linked account">
-                    <circle cx="320" cy="37" r="26" /><text class="node-icon" x="320" y="42">account_balance</text><text class="node-label" x="320" y="13">Linked account</text>
-                  </g>
-                  <g class="graph-node customer-node selected" data-entity="customer" role="button" tabindex="0" aria-pressed="true" aria-label="Customer">
-                    <circle cx="320" cy="135" r="38" /><text class="node-icon" x="320" y="141">person</text><text class="node-label" x="320" y="190">Customer</text>
-                  </g>
-                  <g class="graph-node beneficiary-node" data-entity="beneficiary" role="button" tabindex="0" aria-pressed="false" aria-label="Shared beneficiary">
-                    <circle cx="530" cy="78" r="30" /><text class="node-icon" x="530" y="84">business</text><text class="node-label" x="530" y="121">Beneficiary</text>
-                  </g>
-                  <g class="graph-node transaction-node" data-entity="transaction" role="button" tabindex="0" aria-pressed="false" aria-label="Flagged transactions">
-                    <circle cx="530" cy="207" r="28" /><text class="node-icon" x="530" y="213">payments</text><text class="node-label" x="530" y="250">3 transfers</text>
-                  </g>
-                </svg>
-              </div>
-              <div class="entity-inspector"><span class="material-symbols-rounded" id="entityIcon" aria-hidden="true">person</span><div><strong id="entityName">Customer · Rahul Sharma</strong><small id="entityDescription">Account holder · 3 related entities in this case</small></div><span class="synthetic-tag">SYNTHETIC</span></div>
-            </article>
-            <article class="panel investigation-panel">
-              <div class="panel-heading"><div><p class="eyebrow">ANALYST WORKSPACE</p><h2>Investigation checklist</h2></div><span class="checklist-progress" id="checklistProgress">0 of 3 complete</span></div>
-              <div class="checklist">
-                <label><input type="checkbox" data-check="history" /><span><b>Review customer history</b><small>Compare activity with the customer's usual transaction pattern.</small></span></label>
-                <label><input type="checkbox" data-check="beneficiary" /><span><b>Verify beneficiary and linked accounts</b><small>Check for shared beneficiaries or connected entities.</small></span></label>
-                <label><input type="checkbox" data-check="context" /><span><b>Record decision context</b><small>Document relevant customer or business context.</small></span></label>
-              </div>
-              <div class="note-composer"><label for="caseNote">Investigator note</label><textarea id="caseNote" rows="2" placeholder="Add a concise note to the audit trail…"></textarea><div><span>Notes are not sent to a bank system.</span><button class="primary" id="addCaseNote">Add note</button></div></div>
-              <div id="caseNotes" class="case-notes"></div>
-              <div class="audit-trail"><h3>Case activity</h3><div id="caseTimeline"></div></div>
-            </article>
+            <article class="panel entity-panel"><p class="eyebrow">LINKED ENTITIES</p><h3>Common beneficiary</h3><div class="entity"><span>SB</span><div><strong>Shiva Business Ltd.</strong><small>6 linked accounts</small></div></div></article>
           </div>
           <aside class="case-aside">
             <article class="panel risk-score-panel"><p class="eyebrow">OVERALL RISK</p><div class="risk-ring"><strong id="riskScore">92</strong><span>/100</span></div><span class="severity-badge critical">Critical</span><div class="risk-factors"><h3>Risk factors</h3><div><span>New device</span><b>+28</b></div><div><span>Unusual location</span><b>+24</b></div><div><span>High velocity</span><b>+22</b></div><div><span>Amount deviation</span><b>+18</b></div></div></article>
-            <article class="panel entity-panel"><p class="eyebrow">LINKED ENTITIES</p><h3>Common beneficiary</h3><div class="entity"><span>SB</span><div><strong>Shiva Business Ltd.</strong><small>6 linked accounts</small></div></div></article>
           </aside>
+        </div>
+        <article class="panel transaction-history">
+          <div class="panel-heading"><div><p class="eyebrow">RELATED ACTIVITY</p><h2>Transaction history</h2></div><button class="text-button" id="viewAllTransactions" aria-expanded="false" aria-controls="caseTransactions"><span class="transaction-view-label">View all 18</span><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></button></div>
+          <div class="transaction-table-scroll"><table class="transaction-table" aria-label="Transaction history"><thead><tr><th>TIME</th><th>MERCHANT / BENEFICIARY</th><th>CHANNEL</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="caseTransactions"></tbody></table></div>
+        </article>
+        <div class="case-investigation-layout">
+          <article class="panel relationship-panel">
+            <div class="panel-heading"><div><p class="eyebrow">SYNTHETIC ENTITY LINKS</p><h2>Relationship map</h2></div><span class="graph-hint">Select a node to inspect it</span></div>
+            <div class="graph-viewport">
+              <svg class="relationship-graph" viewBox="0 0 640 270" role="group" aria-label="Interactive relationship graph for this case">
+                <line class="graph-edge" x1="120" y1="82" x2="286" y2="125" /><text class="edge-label" x="185" y="88">owns</text>
+                <line class="graph-edge" x1="124" y1="210" x2="285" y2="145" /><text class="edge-label" x="189" y="193">used in</text>
+                <line class="graph-edge" x1="320" y1="64" x2="320" y2="91" /><text class="edge-label" x="330" y="80">linked</text>
+                <line class="graph-edge" x1="354" y1="121" x2="490" y2="85" /><text class="edge-label" x="412" y="91">transferred to</text>
+                <line class="graph-edge" x1="350" y1="153" x2="489" y2="198" /><text class="edge-label" x="402" y="183">initiated</text>
+                <line class="graph-edge shared-edge" x1="320" y1="64" x2="490" y2="85" />
+                <g class="graph-node account-node" data-entity="account" role="button" tabindex="0" aria-pressed="false" aria-label="Account ending 4821">
+                  <circle cx="92" cy="75" r="28" /><text class="node-icon" x="92" y="80">credit_card</text><text class="node-label" x="92" y="119">Account · 4821</text>
+                </g>
+                <g class="graph-node device-node" data-entity="device" role="button" tabindex="0" aria-pressed="false" aria-label="Unfamiliar device">
+                  <circle cx="92" cy="220" r="28" /><text class="node-icon" x="92" y="225">devices</text><text class="node-label" x="92" y="263">New device</text>
+                </g>
+                <g class="graph-node linked-account-node" data-entity="linkedAccount" role="button" tabindex="0" aria-pressed="false" aria-label="Linked account">
+                  <circle cx="320" cy="37" r="26" /><text class="node-icon" x="320" y="42">account_balance</text><text class="node-label" x="320" y="13">Linked account</text>
+                </g>
+                <g class="graph-node customer-node selected" data-entity="customer" role="button" tabindex="0" aria-pressed="true" aria-label="Customer">
+                  <circle cx="320" cy="135" r="38" /><text class="node-icon" x="320" y="141">person</text><text class="node-label" x="320" y="190">Customer</text>
+                </g>
+                <g class="graph-node beneficiary-node" data-entity="beneficiary" role="button" tabindex="0" aria-pressed="false" aria-label="Shared beneficiary">
+                  <circle cx="530" cy="78" r="30" /><text class="node-icon" x="530" y="84">business</text><text class="node-label" x="530" y="121">Beneficiary</text>
+                </g>
+                <g class="graph-node transaction-node" data-entity="transaction" role="button" tabindex="0" aria-pressed="false" aria-label="Flagged transactions">
+                  <circle cx="530" cy="207" r="28" /><text class="node-icon" x="530" y="213">payments</text><text class="node-label" x="530" y="250">3 transfers</text>
+                </g>
+              </svg>
+            </div>
+            <div class="entity-inspector"><span class="material-symbols-rounded" id="entityIcon" aria-hidden="true">person</span><div><strong id="entityName">Customer · Rahul Sharma</strong><small id="entityDescription">Account holder · 3 related entities in this case</small></div><span class="synthetic-tag">SYNTHETIC</span></div>
+          </article>
+          <article class="panel investigation-panel">
+            <div class="panel-heading"><div><p class="eyebrow">ANALYST WORKSPACE</p><h2>Investigation checklist</h2></div><span class="checklist-progress" id="checklistProgress">0 of 3 complete</span></div>
+            <div class="checklist">
+              <label><input type="checkbox" data-check="history" /><span><b>Review customer history</b><small>Compare activity with the customer's usual transaction pattern.</small></span></label>
+              <label><input type="checkbox" data-check="beneficiary" /><span><b>Verify beneficiary and linked accounts</b><small>Check for shared beneficiaries or connected entities.</small></span></label>
+              <label><input type="checkbox" data-check="context" /><span><b>Record decision context</b><small>Document relevant customer or business context.</small></span></label>
+            </div>
+            <div class="note-composer"><label for="caseNote">Investigator note</label><textarea id="caseNote" rows="2" placeholder="Add a concise note to the audit trail…"></textarea><div><span>Notes are not sent to a bank system.</span><button class="primary" id="addCaseNote">Add note</button></div></div>
+            <div id="caseNotes" class="case-notes"></div>
+            <div class="audit-trail"><h3>Case activity</h3><div id="caseTimeline"></div></div>
+          </article>
         </div>
       </section>
 
